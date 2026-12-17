@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "elecom-huge-control"
+version = "1.0.0"
+description = "Native Linux English configurator, scroll wheel anti-jitter filter, and click debouncer for the ELECOM HUGE trackball"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "keenglomerate", email = "keen55th@gmail.com" }]
+keywords = ["elecom", "huge", "trackball", "linux", "x11", "uinput", "debounce", "remapper"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+elecom-huge-control = "elecom_huge_control.gui:main"
+elecom-huge-daemon = "elecom_huge_control.daemon:main"
+
+[tool.setuptools.packages.find]
+include = ["elecom_huge_control*"]
+
+[tool.setuptools.package-data]
+elecom_huge_control = ["assets/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
